@@ -40,21 +40,37 @@ def resourcedir():
 @app.route('/resourcesearch')
 @app.route('/resourcesearch.html')
 def resourcesearch():
+    try:
+        dbselect = (
+        select(
+            resources.resource_id,
+            resources.description,
+            resources.url,
+            resources.resource_category_id,
+            resource_category.resource_category_name,
+        )
+        .join(
+            resource_category,
+            resources.resource_category_id == resource_category.resource_category_id ))
 
-    dbselect = (
-    select(
-        resources.resource_id,
-        resources.description,
-        resources.url,
-        resources.resource_category_id,
-        resource_category.resource_category_name,
-    )
-    .join(
-        resource_category,
-        resources.resource_category_id == resource_category.resource_category_id ))
-
-    dblist = db.session.execute(dbselect).mappings().all()
+        dblist = db.session.execute(dbselect).mappings().all()
+        return render_template('resourcesearch.html', resources=dblist)
+    except:
+        #Exception creates example db entries so that those without the database can still design the webpage
+       dblist = [
+        {
+            'description': 'Geneva College Financial Aid Website',
+            'url': 'http://localhost:5050',
+            'resource_category_name': 'college'
+        },
+        {
+            'description': 'GENEVA COLLEGE IS THE ONLY COLLEGE AROUND APPLY NOW HERE NOWHERE ELSE',
+            'url': 'http://localhost:5050',
+            'resource_category_name': 'college'
+        }
+       ]
     return render_template('resourcesearch.html', resources=dblist)
+
 
 @app.route('/signup')
 def signup():
