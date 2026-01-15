@@ -1,6 +1,5 @@
 #to start venv
 venv\Scripts\activate
 
-#to run app 
-set FLASK_APP=calendar.py
+#to run app (Outdated FLASK_APP set removed by resource team)
 flask run

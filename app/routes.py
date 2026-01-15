@@ -1,5 +1,8 @@
 from app import app
 from flask import render_template, jsonify
+from app import db
+from sqlalchemy import select
+from app.models import resources, resource_category
 from app.db import get_db_connection
 
 @app.route('/')
@@ -28,11 +31,29 @@ def get_users():
         return jsonify({"error": str(e)}), 500
         
 @app.route('/resource-directory')
-def resources():
+def resourcedir():
     try:
         return render_template('resourceDirectory.html')
     except Exception as err:
         return f"Error {err}"
+
+@app.route('/resourcesearch')
+def resourcesearch():
+
+    dbselect = (
+    select(
+        resources.resource_id,
+        resources.description,
+        resources.url,
+        resources.resource_category_id,
+        resource_category.resource_category_name,
+    )
+    .join(
+        resource_category,
+        resources.resource_category_id == resource_category.resource_category_id ))
+
+    dblist = db.session.execute(dbselect).mappings().all()
+    return render_template('resourcesearch.html', resources=dblist)
 
 @app.route('/signup')
 def signup():
