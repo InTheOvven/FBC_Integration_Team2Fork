@@ -32,12 +32,14 @@
             </div>
 
             <div class="examplegrid" id="resourcesgrid">
+
 		{% for resource in resources %}
 		<div class="exampleboxes" data-category="{{ resource.resource_category_name}}">
 			<h3>{{ resource.description }}</h3>
 			<a href="{{ resource.url }}" class="resourcelink">{{ resource.url }}</a>
                 </div>
 		{% endfor %}
+
             </div>
         </div>
 

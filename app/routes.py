@@ -38,6 +38,7 @@ def resourcedir():
         return f"Error {err}"
 
 @app.route('/resourcesearch')
+@app.route('/resourcesearch.html')
 def resourcesearch():
 
     dbselect = (
